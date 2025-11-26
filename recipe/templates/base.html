@@ -1,0 +1,104 @@
+{% load static %}
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="レシピ管理">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.84.0">
+    <title>{% block title %}レシピ管理{% endblock %}</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+
+    <style>
+      .info-contact-row {
+        background-color: #28a745;  
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .info-section, .contact-section {
+        padding: 20px;  
+        background-color: transparent;
+      }
+
+      .info-contact-row h4,
+      .info-contact-row p,
+      .info-contact-row a {
+        color: white;
+      }
+
+    </style>
+
+    
+  </head>
+  <body>
+    
+<header>
+  <div class="collapse" id="navbarHeader">
+    <div class="container-fluid">
+      <div class="row info-contact-row">
+        <div class="col-sm-8 col-md-7 py-4 info-section">
+          <h4 class="text-white">お気に入りのレシピを管理しよう！</h4>
+          <p class="text-white">
+          自分だけのレシピ帳を作れるサイトです
+          料理の写真、材料のメモ、作り方のコツなど
+          コメントも自由に記録してください！
+          </p>
+        </div>
+        <div class="col-sm-4 offset-md-1 py-4 contact-section">
+          <h4 class="text-white">Contact</h4>
+          <ul class="list-unstyled">
+            {% if user.is_authenticated %}
+
+            <li><a href="{% url 'recipe:mypage' %}" class="text-white">マイページ</a></li>
+            <li><a href="{% url 'accounts:logout' %}" class="text-white">ログアウト</a></li>
+            <li><a href="{% url 'password_reset' %}" class="text-white">パスワードの再設定</a></li>            
+            <li><a href="mailto:tdn2532027@stu.o-hara.ac.jp" class="text-white">Email</a></li>
+            <li><a href="{% url 'recipe:create' %}" class="text-white">レシピの追加</a></li>
+
+            {% else %}
+            <li><a href="{% url 'accounts:signup' %}" class="text-white">サインアップ</a></li>
+            <li><a href="{% url 'accounts:login' %}" class="text-white">ログイン</a></li>
+            <li><a href="mailto:tdn2532027@stu.o-hara.ac.jp" class="text-white">Email</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="navbar navbar-dark shadow-sm" style="background-color:#28a745;">
+
+  <div class="container-fluid">
+      <a href="{% url 'recipe:index' %}" class="navbar-brand d-flex align-items-center">
+        <strong>Recipe Manager</strong>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+{% block contents %}{% endblock %}
+</main>
+
+<footer class="text-muted py-5">
+  <div class="container">
+    <p class="float-end mb-1">
+      <a href="{% url 'recipe:index' %}">Back to top</a>
+    </p>
+    <p class="mb-1">Recipe Manager is &copy; 2025</p>
+  </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+      
+  </body>
+</html>

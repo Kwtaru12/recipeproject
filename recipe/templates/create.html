@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}レシピ投稿{% endblock %}
+{% block contents %}
+<div class="container">
+    <div class="row">
+        <div class="col offset-2">
+            <h3>レシピを投稿する</h3>
+            <form method="POST" enctype="multipart/form-data" action="{% url 'recipe:create' %}">
+                {% csrf_token %}
+                <table class="table">
+                    <tr>
+                        <th>カテゴリ</th>
+                        <td>{{ form.category }}</td>
+                    </tr>
+                    <tr>
+                        <th>タイトル</th>
+                        <td>{{ form.title }}</td>
+                    </tr>
+                    <tr>
+                        <th>材料</th>
+                        <td>{{ form.ingredients }}</td>
+                    </tr>
+                    <tr>
+                        <th>作り方</th>
+                        <td>{{ form.instructions }}</td>
+                    </tr>
+                    <tr>
+                        <th>コメント</th>
+                        <td>{{ form.comment }}</td>
+                    </tr>
+                    <tr>
+                        <th>画像1</th>
+                        <td>{{ form.image1 }}</td>
+                    </tr>
+                    <tr>
+                        <th>画像2</th>
+                        <td>{{ form.image2 }}</td>
+                    </tr>
+                    <tr>
+                        <th>調理時間（分）</th>
+                        <td>{{ form.cook_time }}</td>
+                    </tr>
+                    <tr>
+                        <th>難易度</th>
+                        <td>{{ form.difficulty }}</td>
+                    </tr>
+                </table>
+                <hr>
+                <button type="submit" class="btn btn-primary">投稿する</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

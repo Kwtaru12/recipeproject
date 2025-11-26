@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Detail{% endblock %}
+{% block contents %}
+<br>
+<div class="container">
+    <div class="row">
+        <div class="col offset-3">
+            <h2>{{object.title}}</h2>
+            <p><strong>材料🥕:</strong> {{ object.ingredients }}</p>
+            <p><strong>作り方📃:</strong> {{ object.instructions }}</p>
+            <p><strong>コメント💭:</strong>{{object.comment}}</p>
+            <p><strong>調理時間（分）⏱:</strong>{{object.cook_time}}</p>
+            <p><strong>難易度🔥:</strong>{{object.difficulty}}</p>
+
+            <br>
+            <p>{{ object.posted_at }}に投稿</p>
+            <p><img src="{{ object.image1.url }}"></img></p>
+            {% if object.image2 %}
+            <p><img src="{{ object.image2.url }}"></img></p>
+            {% endif %}
+            {% if request.user == object.user %}
+            <form method="POST">
+                <a href="{% url 'recipe:recipe_delete' object.pk %}"
+                class="btn btn-primary my-2">削除する</a>
+                {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}
